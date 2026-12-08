@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>金雨菲 - 个人主页</title>
+    <!-- 引入复古衬线字体 -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ================= 基础设置 ================= */
+        :root {
+            --bg-cream: #f7f5ee;      /* 整体复古米色背景 */
+            --bg-sky-top: #c9def0;    /* 天空顶部浅蓝 */
+            --bg-sky-bottom: #f7f5ee; /* 天空底部渐变为米色 */
+            --text-main: #111111;     
+            --text-gray: #666666;     
+            --purple: #8b5cf6;        /* 保留的紫色点缀 */
+            --bg-light: #ffffff;      /* 卡片白色背景 */
+            --font-serif: 'Playfair Display', Georgia, serif;
+            --font-sans: 'Inter', -apple-system, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-cream); /* 整体背景 */
+            font-family: var(--font-sans);
+            color: var(--text-main);
+            line-height: 1.7;
+        }
+
+        a { text-decoration: none; color: inherit; }
+
+        /* ================= 第一屏：复古天空区域 (融合代码2) ================= */
+        .hero-magazine {
+            background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-bottom) 100%);
+            padding: 40px 60px 60px;
+            position: relative;
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+        }
+
+        /* 顶部导航 (保留代码1的结构，微调样式以匹配艺术风) */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .logo { 
+            font-size: 24px; 
+            font-weight: bold; 
+            font-family: var(--font-serif);
+            border: 1px solid var(--text-main);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            padding: 8px 20px;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover { background-color: rgba(255,255,255,0.5); }
+        .nav-links a.active { background-color: var(--text-main); color: #ffffff; }
+
+        /* 艺术感主视觉 */
+        .hero-content {
+            text-align: center;
+            margin-top: 30px;
+            position: relative;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .greeting {
+            font-family: var(--font-serif);
+            font-size: 16px;
+            font-style: italic;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .main-title {
+            font-family: var(--font-serif);
+            font-size: 4.5rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin: 0;
+            color: var(--text-main);
+        }
+
+        .main-title .italic {
+            font-style: italic;
+            font-size: 3.5rem;
+        }
+
+        .sub-desc {
+            max-width: 500px;
+            margin: 20px auto;
+            font-size: 15px;
+            color: #444;
+            line-height: 1.8;
+        }
+
+        /* 云朵装饰块 (替代照片) */
+        .abstract-cloud {
+            position: absolute;
+            right: -5%;
+            top: 0%;
+            width: 220px;
+            height: 160px;
+            background-color: #d4c8b8; 
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            transform: rotate(5deg);
+            box-shadow: inset 0 0 20px rgba(255,255,255,0.4);
+            z-index: -1;
+        }
+        .abstract-cloud span {
+            font-family: var(--font-serif);
+            font-size: 18px;
+            font-style: italic;
+            color: #555;
+            line-height: 1.3;
+        }
+
+        .btn-work {
+            display: inline-block;
+            padding: 12px 40px;
+            border: 1px solid var(--text-main);
+            border-radius: 30px;
+            background: transparent;
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+        }
+        .btn-work:hover { background: var(--text-main); color: #fff; }
+
+        /* SVG 弧形文字 */
+        .curved-text-svg {
+            width: 100%;
+            margin-top: 40px;
+            margin-bottom: -30px;
+            overflow: visible;
+        }
+        .curved-text-svg text {
+            font-family: var(--font-serif);
+            font-size: 32px;
+            font-style: italic;
+            fill: var(--text-main);
+        }
+
+        /* ================= 第二屏：内容区块 (完全保留代码1) ================= */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 60px 20px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+        }
+        /* 紫色竖线 */
+        .section-title::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 30px;
+            background-color: var(--purple);
+            margin-right: 15px;
+            border-radius: 3px;
+        }
+
+        /* 大卡片样式 */
+        .card {
+            background: var(--bg-light);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.03); /* 阴影减淡，融入米色背景 */
+            border: 1px solid #eaeaea;
+            margin-bottom: 40px;
+        }
+
+        .card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-top: 0;
+            margin-bottom: 20px;
+            color: var(--text-main);
+        }
+
+        /* 列表样式 */
+        .custom-list { list-style: none; padding: 0; margin: 0; }
+        .custom-list li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 12px;
+            color: #444;
+        }
+        /* 紫色小圆点 */
+        .custom-list li::before {
+            content: "•";
+            color: var(--purple);
+            font-size: 20px;
+            position: absolute;
+            left: 0;
+            top: -2px;
+        }
+
+        /* 标签样式 */
+        .tags { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+        .tag {
+            background-color: #f3f4f6;
+            color: #4b5563;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        .tag.highlight { background-color: #f3e8ff; color: var(--purple); }
+
+        /* 经历的两列布局 */
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        /* 荣誉卡片网格 */
+        .honor-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .honor-item {
+            background: var(--bg-light);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--text-main);
+            border: 1px solid #eaeaea;
+            transition: transform 0.3s;
+        }
+        .honor-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        /* ================= 手机端适配 ================= */
+        @media (max-width: 768px) {
+            .hero-magazine { padding: 20px 20px 40px; }
+            .navbar { flex-direction: column; gap: 15px; }
+            .main-title { font-size: 3rem; }
+            .main-title .italic { font-size: 2.2rem; }
+            .abstract-cloud { display: none; } /* 手机端隐藏云朵 */
+            .curved-text-svg text { font-size: 22px; }
+            
+            .experience-grid { grid-template-columns: 1fr; }
+            .honor-grid { grid-template-columns: 1fr 1fr; }
+            .card { padding: 25px; }
+        }
+        
+        /* 补充变量 */
+        :root { --border-radius: 16px; }
+    </style>
+</head>
+<body>
+
+    <!-- ================= 第一屏：杂志风 (无照片) ================= -->
+    <header class="hero-magazine">
+        <!-- 导航 -->
+        <nav class="navbar">
+           <img src="https://user70291.na.imgto.link/public/20261208/27ec349a52740dafb2c83ca4-img-4483.avif" alt="Logo"  style="width: 80px; height: 80px; object-fit: cover; border-radius: 50%;"></div>
+            <div class="nav-links">
+                <a href="#about" class="active">关于我</a>
+                <a href="#education">学习情况</a>
+                <a href="#experience">实践经历</a>
+                <a href="#skills">专业技能</a>
+                <a href="#honors">荣誉奖项</a>
+            </div>
+        </nav>
+
+        <!-- 主视觉 -->
+        <div class="hero-content">
+            <p class="greeting">Oh, hey there. 很高兴认识你。</p>
+            
+            <h1 class="main-title">
+                I'm 金雨菲,<br>
+                <span class="italic">a Marketer.</span>
+            </h1>
+
+            <!-- 抽象的云朵色块替代照片 -->
+            <div class="abstract-cloud">
+                <span>New Media<br>& Branding</span>
+            </div>
+
+            <p class="sub-desc">
+                扬州大学广陵学院大二学生。责任心强、做事细致，擅长沟通协作。致力于深耕新媒体运营、品牌策划与跨境电商方向。
+            </p>
+            
+            <div style="margin-top: 20px;">
+                <button class="btn-work">查看简历</button>
+                <button class="btn-work" style="margin-left: 10px;">联系我</button>
+            </div>
+        </div>
+
+        <!-- SVG 弧形文字 -->
+        <svg class="curved-text-svg" viewBox="0 0 1000 120" preserveAspectRatio="xMidYMid meet">
+            <path id="curve" d="M 50,30 Q 500,150 950,30" fill="transparent" />
+            <text width="1000">
+                <textPath xlink:href="#curve" startOffset="50%" text-anchor="middle">
+                    This space is for the visionaries, the believers, the creators...
+                </textPath>
+            </text>
+        </svg>
+    </header>
+
+    <!-- ================= 第二屏：模块化简历 (保留你需要的所有亮点) ================= -->
+    
+    <!-- 顶部增加的基本信息卡片 (替代原图) -->
+    <section id="about" class="container" style="padding-bottom: 0;">
+        <div class="info-grid-small" style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; font-size: 15px; background: #fff; padding: 25px; border-radius: 16px; border: 1px solid #eaeaea;">
+            <div class="info-item"><span style="color: var(--text-gray); margin-right: 10px;">院校：</span>扬州大学广陵学院</div>
+            <div class="info-item"><span style="color: var(--text-gray); margin-right: 10px;">专业：</span>大二 市场营销学</div>
+            <div class="info-item" style="grid-column: span 2;"><span style="color: var(--text-gray); margin-right: 10px;">发展方向：</span>新媒体运营 / 品牌策划 / 跨境电商</div>
+        </div>
+    </section>
+
+    <!-- 第一部分：专业学习情况 -->
+    <section id="education" class="container">
+        <h2 class="section-title">专业学习情况</h2>
+        <div class="card">
+            <ul class="custom-list">
+                <li><strong>核心课程学习：</strong>市场营销学、微观经济学、宏观经济学、电子商务与网络营销、人力资源管理、基础会计学等课程，夯实营销理论基础；</li>
+                <li><strong>课堂实训：</strong>注重市场调研、营销方案策划、消费者画像分析、定价策略等实训，熟悉品牌推广、新媒体运营的基础流程；</li>
+                <li><strong>课外拓展：</strong>课余自主规划备考大学英语六级、计算机二级、初级会计证书，拓展跨学科能力；</li>
+                <li><strong>行业认知：</strong>主动关注新媒体、跨境电商行业动态，持续积累数字营销相关行业认知。</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- 第二部分：校园实践经历 -->
+    <section id="experience" class="container" style="background-color: #ffffff; border-radius: 40px; padding-top: 40px; padding-bottom: 40px; border: 1px solid #eaeaea; max-width: 960px;">
+        <h2 class="section-title" style="padding-left: 20px;">校园实践经历</h2>
+        
+        <div class="experience-grid" style="padding: 0 20px;">
+            <div class="card" style="margin-bottom: 0;">
+                <h3>院团委工作</h3>
+                <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 15px;">大一干事 ➔ 现任办公室副主任</p>
+                <ul class="custom-list" style="font-size: 15px;">
+                    <li>负责会议记录、证书制作、文稿整理、活动物资筹备；</li>
+                    <li>统筹通知下发、材料归档、活动安排及团费管理；</li>
+                    <li>协助落实各项团学工作，保障活动顺利开展。</li>
+                </ul>
+            </div>
+            <div class="card" style="margin-bottom: 0;">
+                <h3>班级学生工作</h3>
+                <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 15px;">学习委员 / 生活委员</p>
+                <ul class="custom-list" style="font-size: 15px;">
+                    <li>负责班级学风建设与学业通知传达；</li>
+                    <li>同步统筹班级日常事务，服务同学。</li>
+                </ul>
+            </div>
+            <div class="card" style="margin-bottom: 0;">
+                <h3>三下乡社会实践</h3>
+                <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 15px;">暑期志愿服务</p>
+                <ul class="custom-list" style="font-size: 15px;">
+                    <li>参与丹阳爱心暑托班志愿服务；</li>
+                    <li>面向儿童开展陪伴与趣味教学活动。</li>
+                </ul>
+            </div>
+            <div class="card" style="margin-bottom: 0;">
+                <h3>多项志愿服务</h3>
+                <p style="color: var(--text-gray); font-size: 14px; margin-bottom: 15px;">现场引导 / 秩序维护 / 后勤保障</p>
+                <ul class="custom-list" style="font-size: 15px;">
+                    <li>参与乡村振兴面试志愿、江都青春跑、扬超赛事、枣林湾音乐节、义乌高铁站等活动；</li>
+                    <li>在各类活动中锻炼了应变能力与沟通协调能力。</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- 第三部分：专业技能 & 自我评价 -->
+    <section id="skills" class="container">
+        <h2 class="section-title">专业技能 & 自我评价</h2>
+        <div class="card">
+            <h3>✅ 办公软件能力</h3>
+            <ul class="custom-list">
+                <li>熟练运用 <strong>Word</strong> 撰写策划案、调研报告；</li>
+                <li>精通 <strong>Excel</strong> 进行问卷数据整理、统计分析；</li>
+                <li>擅长制作品牌案例 <strong>PPT</strong>。</li>
+            </ul>
+            <div class="tags" style="margin-top: 20px; margin-bottom: 30px;">
+                <span class="tag highlight">Word 策划案撰写</span>
+                <span class="tag highlight">Excel 数据分析</span>
+                <span class="tag highlight">PPT 品牌展示</span>
+                <span class="tag highlight">市场调研</span>
+                <span class="tag highlight">新媒体运营认知</span>
+            </div>
+            <hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;">
+            <h3>💡 自我评价</h3>
+            <p style="color: #444; font-size: 15px; line-height: 1.8;">
+                本人为扬州大学广陵学院大二市场营销专业学生，<strong>责任心强、做事细致</strong>，擅长沟通协作，契合营销岗位对策划、统筹、服务的要求。在校兼顾专业学习与学生工作，坚持理论落地实践，有序推进证书备考，不断丰富复合能力。<br><br>
+                学习上自律进取；待人友善，在各类志愿与团学活动中积累实战经验。未来致力于深耕<strong>新媒体运营、品牌策划、跨境电商方向</strong>，持续打磨专业能力，努力成长为适配数字营销领域的应用型人才。
+            </p>
+        </div>
+    </section>
+
+    <!-- 第四部分：证书与荣誉奖项 -->
+    <section id="honors" class="container" style="padding-bottom: 100px;">
+        <h2 class="section-title">证书与荣誉奖项</h2>
+        <div class="honor-grid">
+            <div class="honor-item">🏆 连续两学期一等奖学金</div>
+            <div class="honor-item">🎖️ 校级“三好学生”</div>
+            <div class="honor-item">📜 大学英语四级 (CET-4)</div>
+            <div class="honor-item" style="background: #fff; border-style: dashed;">📚 备考：英语六级</div>
+            <div class="honor-item" style="background: #fff; border-style: dashed;">💻 备考：计算机二级</div>
+            <div class="honor-item" style="background: #fff; border-style: dashed;">💼 备考：初级会计</div>
+        </div>
+    </section>
+
+</body>
+</html>
